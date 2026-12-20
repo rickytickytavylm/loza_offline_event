@@ -2260,9 +2260,7 @@ footer {
     gap: 25px;
   }
   .art {
-    height: auto;
-    aspect-ratio: 1.52;
-    border-radius: 12px;
+    display: none;
   }
   #program .programTitle h2 {
     font-size: 9.1vw;
