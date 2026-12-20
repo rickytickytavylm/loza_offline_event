@@ -2321,3 +2321,39 @@ footer {
     font-size: 16px;
   }
 }
+.programIntro img.art {height:auto; width:100%; aspect-ratio:auto; object-fit:contain}
+
+/* Mobile poster */
+@media (max-width:720px), (max-aspect-ratio:4/5) {
+  .print {padding:clamp(9px,3vw,20px);background-size: auto 100%}
+  .print .sheet {
+    --pad:clamp(16px,5.3vw,36px);
+    height:clamp(480px,calc(100svh - 2 * clamp(9px,3vw,20px)),min(210vw,1100px));
+    min-height:0;
+    display:grid;
+    grid-template-rows: minmax(0,1fr) auto auto auto;
+    background:#fffefa;
+  }
+  .sheet:before,.sheet:after {display:none}
+  .print header {inset: 0 var(--pad) auto; height:clamp(48px,8cqh,80px); z-index:3}
+  .print .brand {width:clamp(73px,19vw,108px)}
+  .print .navbtn {font-size:clamp(15px,3.8vw,20px); padding:10px 0}
+  .print .cut {
+    position:relative;inset:auto;grid-row:1;align-self:end;
+    width:100%;height:min(calc(100% - max(24px,4cqh)),94vw);background:url(./meadow.webp) center center/cover;
+    display:flex;align-items:flex-start;justify-content:space-between;
+    container-type:size;
+  }
+  .print .cut svg {width:min(100%,119cqh);height:auto;flex:none;margin:0 0 0 auto;overflow:visible}
+  #root .print .format,.print .headline,#root .print .cta {
+    position:static;transform:none;width:auto;max-width:none;margin:0 var(--pad);
+  }
+  #root .print .format {grid-row:2;font-size:clamp(13px,min(3.8vw,2.1cqh),21px);padding:2.4cqh 0 1.65cqh}
+  .print .headline {grid-row:3}
+  #root .print .headline h1 {font-size:min(14.05vw,7.7cqh);line-height:.92;letter-spacing:-.05em}
+  .headline h1 br:last-of-type {display:none}
+  #root .print .headline time {font-size:clamp(18px,min(5.5vw,3.1cqh),34px);margin:2.45cqh 0 1cqh}
+  #root .print .headline p {font-size:clamp(14px,min(4.35vw,2.4cqh),24px);line-height:1.22}
+  #root .print .cta {grid-row:4;padding:3.1cqh 0 3cqh;gap:6vw;font-size:clamp(14px,min(4.1vw,2.4cqh),22px)}
+  .print .cta a:first-child {padding:0 1.45em;min-height:44px;height:6.4cqh;display:flex;align-items:center}
+}
