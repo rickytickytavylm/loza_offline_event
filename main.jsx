@@ -1,4 +1,4 @@
-import dialogue from "./dialogue.webp";
+import scale from "./scale.svg";
 import "@fontsource-variable/ysabeau";
 import profiles from "./profiles.png";
 import React, { useEffect, useRef, useState } from "react";
@@ -293,8 +293,8 @@ function Program() {
       <div className="programIntro">
         <img
           className="art"
-          src={dialogue}
-          alt="На ступенях написано «Можно сказать „нет“ и остаться рядом»"
+          src={scale}
+          alt=""
         />
         <div className="programTitle">
           <h2>Программа семинара</h2>

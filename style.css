@@ -2357,3 +2357,20 @@ footer {
   #root .print .cta {grid-row:4;padding:3.1cqh 0 3cqh;gap:6vw;font-size:clamp(14px,min(4.1vw,2.4cqh),22px)}
   .print .cta a:first-child {padding:0 1.45em;min-height:44px;height:6.4cqh;display:flex;align-items:center}
 }
+
+#program {
+  background:#fffefa;
+  color:#141511;
+  --muted:#595953;
+  --line:1px solid #dcdad3;
+  --gold:#a63413;
+}
+#program .art {border-radius:0}
+#program .hosts img + img {box-shadow:0 0 0 3px #fffefa}
+#program .filters button {border-color:#cccac4;color:#403f3c}
+#program .filters button:hover {border-color:#171713;color:#171713}
+#program .filters button[aria-pressed=true] {border-color:#171713;color:#fffefa;background:#171713}
+#program .item {background:#f4f3ee}
+#program .item:hover {background:#eeede7}
+#program .row,#program .subject,#program .hosts,#program .author,#program .answer h3 {color:#171713}
+#program .answer p,#program .programTitle p {color:#45453e}
