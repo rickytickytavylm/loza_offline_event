@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Loza//Seminar//RU
+BEGIN:VEVENT
+UID:loza-20270130-offline@loza.local
+DTSTAMP:20261220T090000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Лоза — «Ладно\, только не ори»
+DESCRIPTION:Очный семинар для родителей. Врем
+ я и адрес уточняются. Это напоминание н
+ е является билетом.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
