@@ -1,14 +1,16 @@
+import dialogue from "./dialogue.webp";
+import "@fontsource-variable/ysabeau";
+import profiles from "./profiles.png";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/golos-text";
-import "@fontsource-variable/literata";
+
 import logo from "./brand.webp";
 import nastya from "./anastasia.webp";
 import sasha from "./alexandra.webp";
 import zaal from "./venue.webp";
 import stage from "./stage.webp";
 import "./style.css";
-import Light from "./Light";
+
 import { event } from "./event";
 
 const topics = [
@@ -20,7 +22,7 @@ const topics = [
   [
     "Границы",
     "Как сказать «нет» и остаться рядом, даже когда ребёнок очень расстроен?",
-    "4–18 лет",
+    "4–12 лет",
   ],
   [
     "Режим",
@@ -98,120 +100,276 @@ function Brand({ bottom = false }) {
   );
 }
 function Hero() {
-  const [active, set] = useState(0),
-    [open, menu] = useState(false);
+  const [open, setOpen] = useState(false);
+  const btn = useRef(null);
   useEffect(() => {
     const close = (e) => {
-      if (e.key === "Escape") menu(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        btn.current?.focus();
+      }
     };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
   return (
-    <section id="top" className="hero">
-      <Light />
-      <header>
-        <Brand />
-        <nav className={open ? "show" : ""}>
-          {nav.map(([id, n]) => (
-            <a key={id} href={"#" + id} onClick={() => menu(false)}>
-              {n}
+    <section id="top" className="print">
+      <div className="sheet">
+        <div className="cut" aria-hidden="true">
+          <svg viewBox="0 0 1400 1400" preserveAspectRatio="xMaxYMax meet">
+            <defs>
+              <filter id="paperWhite" colorInterpolationFilters="sRGB">
+                <feComponentTransfer>
+                  <feFuncR type="linear" slope="1.08" intercept="-0.04" />
+                  <feFuncG type="linear" slope="1.08" intercept="-0.04" />
+                  <feFuncB type="linear" slope="1.08" intercept="-0.04" />
+                </feComponentTransfer>
+              </filter>
+              <clipPath id="teen">
+                <rect width="510" height="770" />
+              </clipPath>
+              <clipPath id="mother">
+                <rect x="540" width="582" height="1402" />
+              </clipPath>
+              <mask
+                id="cutout"
+                maskUnits="userSpaceOnUse"
+                x="-3000"
+                y="-3000"
+                width="4400"
+                height="4400"
+              >
+                <rect
+                  x="-3000"
+                  y="-3000"
+                  width="4400"
+                  height="4400"
+                  fill="white"
+                />
+                <g transform="translate(175 305) scale(.79)">
+                  <image
+                    filter="url(#paperWhite)"
+                    clipPath="url(#teen)"
+                    href={profiles}
+                    width="1122"
+                    height="1402"
+                  />
+                  <path
+                    fill="black"
+                    d="M12 357 Q-39 338 -70 402 Q-93 440 -85 476 Q-105 450 -79 399 Q-119 438 -106 520 Q-125 578 -89 622 Q-98 618 -106 599 Q-95 659 17 701 L31 390 Z M64 747 C76 814 70 868 16 902 C-84 965 -88 1004 -94 1125 L-105 1420 H414 C403 1331 419 1125 365 1021 C329 951 249 932 244 879 Q241 774 276 748 L211 708 L90 707 Z"
+                  />
+                </g>
+                <image
+                  filter="url(#paperWhite)"
+                  x="0"
+                  y="0"
+                  clipPath="url(#mother)"
+                  transform="translate(278 0)"
+                  href={profiles}
+                  width="1122"
+                  height="1402"
+                />
+              </mask>
+            </defs>
+            <rect
+              x="-3000"
+              y="-3000"
+              width="4400"
+              height="4400"
+              fill="#fffefa"
+              mask="url(#cutout)"
+            />
+          </svg>
+        </div>
+        <header>
+          <Brand />
+          <button
+            ref={btn}
+            className="navbtn"
+            aria-expanded={open}
+            aria-controls="sections"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Закрыть" : "Меню"}
+          </button>
+          <nav id="sections" hidden={!open}>
+            {nav.map(([id, n]) => (
+              <a key={id} href={"#" + id} onClick={() => setOpen(false)}>
+                {n}
+              </a>
+            ))}
+            <a href="#join" onClick={() => setOpen(false)}>
+              Участие
             </a>
-          ))}
-        </nav>
-        <a href="#join" className="pill small" onClick={() => menu(false)}>
-          Купить место
-        </a>
-        <button
-          className="burger"
-          aria-label="Меню"
-          aria-expanded={open}
-          onClick={() => menu(!open)}
-        >
-          <i />
-          <i />
-        </button>
-      </header>
-      <div className="intro">
-        <div className="label">
-          Очный семинар для родителей <time>30 января 2027</time>
+          </nav>
+        </header>
+        <div className="headline">
+          <h1>
+            Ладно,
+            <br />
+            только
+            <br />
+            не ори
+          </h1>
+          <time dateTime="2027-01-30">30 января 2027</time>
+          <p>
+            К чему приводит попустительство
+            <br />и как вернуть границы
+          </p>
         </div>
-        <h1>
-          «&#8202;Ладно, только
-          <br />
-          не ори&#8202;»
-        </h1>
-        <p>
-          К чему приводит попустительство
-          <br />и как вернуть границы
-        </p>
-      </div>
-      <div className="selector">
-        <div className="topics">
-          {topics.map(([n], i) => (
-            <button key={i} aria-pressed={i === active} onClick={() => set(i)}>
-              {n}
-            </button>
-          ))}
+        <div className="cta">
+          <a href="#join">Купить место</a>
+          <a href="#program">Программа</a>
         </div>
-        <div className="teaser">
-          <div key={active} className="fade" aria-live="polite">
-            <div className="meta">
-              <span>Родителям детей {topics[active][2]}</span>
-            </div>
-            <p>{topics[active][1]}</p>
-          </div>
-          <a href={"#part" + active} className="pill">
-            Смотреть программу
-          </a>
-        </div>
+        <div className="format">Очный семинар для родителей</div>
       </div>
     </section>
   );
 }
+const rows = [
+  [0, 0, "Как помочь ребёнку успокоиться", program[0][1], program[0][2]],
+  [
+    1,
+    0,
+    "Почему мы уступаем, когда ребёнок кричит",
+    program[1][1],
+    program[1][2],
+  ],
+  [2, 0, "Ещё пять минут с телефоном перед сном", program[2][1], program[2][2]],
+  [
+    3,
+    1,
+    "Во сколько подростку возвращаться домой",
+    program[3][1],
+    program[3][2],
+  ],
+  [
+    4,
+    1,
+    "Запретить, разрешить или договориться?",
+    "«Он всё равно сделает по-своему. Зачем тогда спорить?»",
+    "Разберём, как звучит одно и то же правило в семьях с разным стилем воспитания и как вернуть подростку часть ответственности за решение.",
+  ],
+];
 function Program() {
-  const [current, update] = useState(0);
+  const [filter, choose] = useState(0);
+  const [expanded, toggle] = useState(null);
   useEffect(() => {
-    const track = () => {
-      let index = 0;
-      program.forEach((_, i) => {
-        if (
-          document.getElementById("part" + i).getBoundingClientRect().top <
-          innerHeight * 0.42
-        )
-          index = i;
-      });
-      update(index);
+    function follow() {
+      const m = location.hash.match(/^#part([0-4])$/);
+      if (!m) return;
+      choose(0);
+      toggle(+m[1]);
+      requestAnimationFrame(() =>
+        document
+          .getElementById("part" + m[1])
+          ?.scrollIntoView({ block: "start" }),
+      );
+    }
+    function jump(e) {
+      if (e.target.closest?.('a[href^="#part"]')?.hash === location.hash)
+        follow();
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+    document.addEventListener("click", jump);
+    return () => {
+      window.removeEventListener("hashchange", follow);
+      document.removeEventListener("click", jump);
     };
-    track();
-    window.addEventListener("scroll", track, { passive: true });
-    return () => window.removeEventListener("scroll", track);
   }, []);
+  const categories = ["Все темы", "Эмоции", "Границы", "Режим", "Подростки"];
+  const group = (id) => Math.min(id + 1, 4);
+  const list = rows.filter(([id]) => !filter || group(id) === filter);
+  const notes = [
+    "Когда назвать чувство, а когда помочь ребёнку действовать",
+    "Как сохранить правило, даже если ребёнок злится",
+    "О чём договориться до того, как пора ложиться спать",
+    "Кто решает, сколько свободы дать подростку",
+    "Чем авторитет отличается от жёсткого контроля",
+  ];
   return (
     <section id="program" className="block">
-      <div className="label">Программа семинара</div>
-      <h2>Когда проще уступить, чем ещё раз сказать «нет»</h2>
-      <p className="lead">
-        Иногда мы говорим «ладно», потому что устали спорить. Что делать, если
-        теперь каждое «нет» становится началом долгих переговоров?
-      </p>
-      <div className="reading">
-        <aside>
-          {program.map(([n], i) => (
-            <a key={i} className={current === i ? "on" : ""} href={"#part" + i}>
-              {n}
-            </a>
-          ))}
-        </aside>
-        <div>
-          {program.map(([name, title, copy], i) => (
-            <article key={i} id={"part" + i}>
-              <div className="meta">
-                {name} <span>Дети {topics[i][2]}</span>
-              </div>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-              {i === 3 && (
+      <div className="programIntro">
+        <img
+          className="art"
+          src={dialogue}
+          alt="Два пастельных профиля, соединённых бордовой нитью"
+        />
+        <div className="programTitle">
+          <h2>Программа семинара</h2>
+          <p>
+            Что сказать после «нет», если ребёнок продолжает спорить? Разберём
+            пять ситуаций из жизни семей с детьми от 4 до 18 лет.
+          </p>
+          <a href="#speakers" className="hosts">
+            <img src={nastya} alt="" />
+            <img src={sasha} alt="" />
+            <span>
+              Анастасия Хрунакова
+              <br />и Александра Изюменко
+            </span>
+          </a>
+        </div>
+      </div>
+      <div className="filters" role="group" aria-label="Фильтр по темам">
+        {categories.map((t, i) => (
+          <button
+            key={i}
+            aria-pressed={filter === i}
+            onClick={() => {
+              choose(i);
+              toggle(null);
+            }}
+          >
+            {t}
+            <small>
+              {i ? rows.filter(([id]) => group(id) === i).length : rows.length}
+            </small>
+          </button>
+        ))}
+        <span aria-live="polite">
+          {list.length}{" "}
+          {list.length === 1 ? "тема" : list.length === 2 ? "темы" : "тем"}
+        </span>
+      </div>
+      <div className="agenda" key={filter}>
+        {list.map(([id, person, title, q, desc]) => (
+          <div className="item fade" key={id} id={"part" + id}>
+            <button
+              className="row"
+              aria-expanded={expanded === id}
+              aria-controls={"answer" + id}
+              onClick={() => toggle(expanded === id ? null : id)}
+            >
+              <span className="groupAge">
+                {person ? "12–18 лет" : "4–12 лет"}
+                <span>{categories[group(id)]}</span>
+              </span>
+              <span className="subject">
+                {title}
+                <span>{notes[id]}</span>
+              </span>
+              <span className="author">
+                <img src={person ? sasha : nastya} alt="" />
+                {speakers[person][0]}
+              </span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M2 10H18" />
+                {expanded !== id && <path d="M10 2V18" />}
+              </svg>
+            </button>
+            <div hidden={expanded !== id} id={"answer" + id} className="answer">
+              <h3>{q}</h3>
+              <p>{desc}</p>
+              {id === 4 && (
                 <dl>
                   {[
                     ["Попустительский", "«Ладно, приходи когда хочешь»."],
@@ -228,9 +386,9 @@ function Program() {
                   ))}
                 </dl>
               )}
-            </article>
-          ))}
-        </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -238,7 +396,7 @@ function Program() {
 function Speakers() {
   return (
     <section className="block" id="speakers">
-      <h2>Кто ведёт семинар</h2>
+      <h2>Ведущие</h2>
       <div className="duo">
         {speakers.map(([name, role, bio], i) => (
           <div className="person" key={name}>
@@ -268,12 +426,7 @@ function Venue() {
   return (
     <section className="block" id="venue">
       <div className="venueTitle">
-        <h2>
-          Встречаемся
-          <br />
-          вживую
-        </h2>
-        <p>В зале 50 мест</p>
+        <h2>Зал на 50 мест</h2>
         <div className="switch">
           <button aria-pressed={!front} onClick={() => set(false)}>
             Зал
@@ -334,7 +487,7 @@ function Join() {
       <div className="when">
         Суббота, 30 января 2027 года{event.time && ", " + event.time}
       </div>
-      <h2>«Ладно, только не ори»</h2>
+      <h2>Участие в семинаре</h2>
       <p>Очный семинар для родителей детей от 4 до 18 лет</p>
       {event.address && <p>{event.address}</p>}
       {event.price && <strong>{event.price}</strong>}
@@ -350,7 +503,7 @@ function App() {
         <Program />
         <Speakers />
         <details className="after">
-          <summary>Что будет после семинара?</summary>
+          <summary>Курс для родителей после встречи</summary>
           <p>
             Ведущие расскажут о десятинедельном курсе для родителей. На нём
             можно продолжить работу над семейными правилами.
@@ -360,8 +513,41 @@ function App() {
         <Join />
       </main>
       <footer>
-        <Brand bottom />
-        <a href="#top">Наверх</a>
+        <div className="footMain">
+          <div className="footBrand">
+            <Brand bottom />
+            <p>Психологический клуб «Лоза»</p>
+            <a
+              className="clubLink"
+              href="https://lozapsy.help/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Перейти в клуб
+            </a>
+          </div>
+          <div>
+            <h3>Семинар</h3>
+            {nav.map(([id, n]) => (
+              <a href={"#" + id} key={id}>
+                {n}
+              </a>
+            ))}
+            <a href="#join">Купить место</a>
+          </div>
+          <div>
+            <h3>Темы встречи</h3>
+            {topics.map(([title], i) => (
+              <a key={i} href={"#part" + i}>
+                {title}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="base">
+          <span>© Лоза, 2027</span>
+          <a href="#top">Наверх</a>
+        </div>
       </footer>
     </>
   );

@@ -11,10 +11,9 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@fontsource-variable/golos-text": "^5.3.1",
-    "@fontsource-variable/literata": "^5.3.1",
-    "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/brygada-1918": "^5.3.1",
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/ysabeau": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite": "^8.4.4"

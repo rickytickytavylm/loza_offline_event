@@ -1,5 +1,5 @@
 export default {
-  build: { assetsInlineLimit: 800000, modulePreload: false },
+  build: { assetsInlineLimit: 1100000, modulePreload: false },
   plugins: [
     {
       name: "local-preview",
