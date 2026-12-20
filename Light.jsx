@@ -2,7 +2,10 @@ import React from "react";
 
 function Branch({ path, leaves, depth }) {
   return (
-    <g className={"branch " + depth}>
+    <g
+      filter={"url(#soft" + { near: 3, far: 7, farther: 8 }[depth] + ")"}
+      className={"branch " + depth}
+    >
       <path d={path} fill="none" stroke="currentColor" strokeWidth="3" />
       {leaves.map(([x, y, a, s], i) => (
         <path
@@ -23,6 +26,19 @@ export default function Light() {
     <div className="scene" aria-hidden="true">
       <svg viewBox="0 0 1440 1080" preserveAspectRatio="none">
         <defs>
+          {[58, 22, 10, 7, 8, 3].map((n) => (
+            <filter
+              key={n}
+              id={"soft" + n}
+              x="-100%"
+              y="-100%"
+              width="300%"
+              height="300%"
+              colorInterpolationFilters="sRGB"
+            >
+              <feGaussianBlur stdDeviation={n} />
+            </filter>
+          ))}
           <radialGradient id="sun">
             <stop stopColor="#ffe0bc" />
             <stop offset="1" stopColor="#ffc681" />
@@ -36,12 +52,12 @@ export default function Light() {
           <use
             href="#glass"
             fill="#ffb646"
-            style={{ filter: "blur(58px)", opacity: 0.63 }}
+            style={{ filter: "url(#soft58)", opacity: 0.63 }}
           />
           <use
             href="#glass"
             fill="url(#sun)"
-            style={{ filter: "blur(22px)" }}
+            style={{ filter: "url(#soft22)" }}
           />
           <path
             d="M432 777 L1650 124 M831 239 L1100 780"
@@ -49,7 +65,7 @@ export default function Light() {
             stroke="#38210c"
             strokeWidth="27"
             opacity=".55"
-            style={{ filter: "blur(10px)" }}
+            style={{ filter: "url(#soft10)" }}
           />
         </g>
         <Branch

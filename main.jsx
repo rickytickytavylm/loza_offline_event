@@ -1,6 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/onest";
+import "@fontsource-variable/golos-text";
+import "@fontsource-variable/literata";
+import logo from "./brand.webp";
+import nastya from "./anastasia.webp";
+import sasha from "./alexandra.webp";
+import zaal from "./venue.webp";
+import stage from "./stage.webp";
 import "./style.css";
 import Light from "./Light";
 import { event } from "./event";
@@ -53,16 +59,12 @@ const speakers = [
   [
     "Анастасия Хрунакова",
     "Врач-психиатр, детский психолог",
-    "Работает с детьми с 2018 года. Основала проект «Кроха спит». Выступает на международных конференциях по детскому сну и психологии.",
-    "Как помочь ребёнку справиться с сильными чувствами, если одних слов уже мало?",
-    "anastasia",
+    "С 2018 года работает с детьми. Основала «Кроха спит», помогла более 6 000 семей. На встрече разберёт, как поддержать ребёнка в момент сильных эмоций и сохранить границы.",
   ],
   [
     "Александра Изюменко",
     "Психолог",
-    "Ведёт часть семинара о подростках. На примерах семейных конфликтов покажет разницу между попустительством, жёстким контролем и авторитетным воспитанием.",
-    "Как дать подростку право спорить и при этом сохранить родительский авторитет?",
-    "alexandra",
+    "На примере спора о том, во сколько возвращаться домой, покажет, где заканчивается разумная свобода и начинается попустительство. Объяснит, как договариваться с подростком без угроз.",
   ],
 ];
 const nav = [
@@ -70,35 +72,28 @@ const nav = [
   ["speakers", "Ведущие"],
   ["venue", "Место встречи"],
 ];
-function Arrow({ angle = 0 }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="21"
-      height="21"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      style={{ transform: "rotate(" + angle + "deg)" }}
-    >
-      <path d="M3 12h17m-7-7 7 7-7 7" />
-    </svg>
-  );
-}
-function Brand() {
+function Brand({ bottom = false }) {
   return (
     <a className="brand" href="#top">
-      <svg
-        width="36"
-        height="36"
-        viewBox="0 0 40 40"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M19 36Q-1 35 1 15Q19 16 19 36M21 36Q21 18 39 15Q39 34 21 36M20 24Q7 12 20 1Q33 12 20 24" />
+      <svg viewBox="22 7 110 42" role="img" aria-label="Лоза">
+        <defs>
+          <filter
+            id={bottom ? "footLogo" : "headLogo"}
+            colorInterpolationFilters="sRGB"
+          >
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.5 -0.5 -0.5 0 1.32"
+            />
+          </filter>
+        </defs>
+        <image
+          width="183"
+          height="60"
+          href={logo}
+          filter={bottom ? "url(#footLogo)" : "url(#headLogo)"}
+        />
       </svg>
-      Лоза
     </a>
   );
 }
@@ -125,7 +120,7 @@ function Hero() {
           ))}
         </nav>
         <a href="#join" className="pill small" onClick={() => menu(false)}>
-          Об участии <Arrow angle={45} />
+          Купить место
         </a>
         <button
           className="burger"
@@ -139,13 +134,12 @@ function Hero() {
       </header>
       <div className="intro">
         <div className="label">
-          <i />
-          30 января 2027 <span>·</span> Очный семинар
+          Очный семинар для родителей <time>30 января 2027</time>
         </div>
         <h1>
-          «Ладно, только
+          «&#8202;Ладно, только
           <br />
-          не ори»
+          не ори&#8202;»
         </h1>
         <p>
           К чему приводит попустительство
@@ -164,12 +158,11 @@ function Hero() {
           <div key={active} className="fade" aria-live="polite">
             <div className="meta">
               <span>Родителям детей {topics[active][2]}</span>
-              <span>0{active + 1} / 04</span>
             </div>
             <p>{topics[active][1]}</p>
           </div>
           <a href={"#part" + active} className="pill">
-            К программе <Arrow angle={45} />
+            Смотреть программу
           </a>
         </div>
       </div>
@@ -196,11 +189,8 @@ function Program() {
   }, []);
   return (
     <section id="program" className="block">
-      <div className="label">
-        <i />
-        Программа семинара
-      </div>
-      <h2>Когда проще уступить</h2>
+      <div className="label">Программа семинара</div>
+      <h2>Когда проще уступить, чем ещё раз сказать «нет»</h2>
       <p className="lead">
         Иногда мы говорим «ладно», потому что устали спорить. Что делать, если
         теперь каждое «нет» становится началом долгих переговоров?
@@ -209,7 +199,6 @@ function Program() {
         <aside>
           {program.map(([n], i) => (
             <a key={i} className={current === i ? "on" : ""} href={"#part" + i}>
-              <span>0{i + 1}</span>
               {n}
             </a>
           ))}
@@ -218,7 +207,7 @@ function Program() {
           {program.map(([name, title, copy], i) => (
             <article key={i} id={"part" + i}>
               <div className="meta">
-                {name} · {topics[i][2]}
+                {name} <span>Дети {topics[i][2]}</span>
               </div>
               <h3>{title}</h3>
               <p>{copy}</p>
@@ -246,124 +235,110 @@ function Program() {
     </section>
   );
 }
-function Slider({ venue = false }) {
-  const [index, set] = useState(0),
-    start = useRef(null);
-  const total = venue ? 4 : 2,
-    move = (d) => set((i) => (i + d + total) % total);
-  const [name, role, bio, question, photo] = speakers[index % 2];
-  const desc = ["Зал семинара", "Сцена", "Вид сбоку", "Вид из зала"][index];
-  const controls = (
-    <div className="controls">
-      <span>
-        0{index + 1} / 0{total}
-      </span>
-      {[-1, 1].map((d) => (
-        <button
-          key={d}
-          onClick={() => move(d)}
-          aria-label={
-            (d < 0 ? "Назад" : "Вперёд") + (venue ? " — зал" : " — ведущие")
-          }
-        >
-          <Arrow angle={d === 1 ? 0 : 180} />
-        </button>
-      ))}
-    </div>
-  );
+function Speakers() {
   return (
-    <section
-      className="block"
-      id={venue ? "venue" : "speakers"}
-      onTouchStart={(e) => (start.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        let dx = e.changedTouches[0].clientX - start.current;
-        if (Math.abs(dx) > 65) move(dx < 0 ? 1 : -1);
-      }}
-    >
-      {venue ? (
-        <>
-          <div className="label">
-            <i />
-            Место встречи
-          </div>
-          <div className="venueTitle">
-            <h2>50 мест в зале</h2>
-            {controls}
-          </div>
-          <img
-            key={index}
-            className="hall fade"
-            alt={desc}
-            loading="lazy"
-            src={"./img/hall" + index + ".webp"}
-          />
-        </>
-      ) : (
-        <>
-          <div className="profile">
-            <div className="label">
-              <i />
-              Ведущие семинара
+    <section className="block" id="speakers">
+      <h2>Кто ведёт семинар</h2>
+      <div className="duo">
+        {speakers.map(([name, role, bio], i) => (
+          <div className="person" key={name}>
+            <div className="photo">
+              <img alt={name} src={i ? sasha : nastya} />
             </div>
-            <div className="fade" key={name} aria-live="polite">
-              <h2>{question}</h2>
-              <h3>{name}</h3>
-              <div className="role">{role}</div>
+            <div className="story">
+              <div className="age">
+                {i ? "Подростки от 12 до 18 лет" : "Дети от 4 до 12 лет"}
+              </div>
+              <h3>
+                {name.split(" ")[0]}
+                <br />
+                {name.split(" ")[1]}
+              </h3>
+              <div className="job">{role}</div>
               <p>{bio}</p>
             </div>
-            {controls}
           </div>
-          <img
-            key={photo}
-            className="portrait fade"
-            loading="lazy"
-            alt={name}
-            src={"./img/" + photo + ".webp"}
-          />
-        </>
-      )}
+        ))}
+      </div>
     </section>
+  );
+}
+function Venue() {
+  const [front, set] = useState(false);
+  return (
+    <section className="block" id="venue">
+      <div className="venueTitle">
+        <h2>
+          Встречаемся
+          <br />
+          вживую
+        </h2>
+        <p>В зале 50 мест</p>
+        <div className="switch">
+          <button aria-pressed={!front} onClick={() => set(false)}>
+            Зал
+          </button>
+          <button aria-pressed={front} onClick={() => set(true)}>
+            Сцена
+          </button>
+        </div>
+      </div>
+      <div className="wide">
+        <img
+          key={String(front)}
+          className="fade"
+          src={front ? stage : zaal}
+          alt={front ? "Сцена" : "Зал семинара"}
+        />
+      </div>
+    </section>
+  );
+}
+function Buy() {
+  const ref = useRef(null);
+  if (event.paymentUrl)
+    return (
+      <a className="buy" href={event.paymentUrl}>
+        Купить место
+      </a>
+    );
+  return (
+    <>
+      <button className="buy" onClick={() => ref.current.showModal()}>
+        Купить место
+      </button>
+      <dialog
+        aria-labelledby="status"
+        ref={ref}
+        onClick={(e) => {
+          if (e.target === ref.current) ref.current.close();
+        }}
+      >
+        <div>
+          <h3 id="status">Продажи ещё не открыты</h3>
+          <p>
+            Семинар пройдёт 30 января 2027 года. Когда организаторы откроют
+            продажи, купить место можно будет здесь.
+          </p>
+          <form method="dialog">
+            <button className="buy">Понятно</button>
+          </form>
+        </div>
+      </dialog>
+    </>
   );
 }
 function Join() {
   return (
-    <section id="join" className="block">
-      <div>
-        <div className="label">
-          <i />
-          Очный семинар для родителей
-        </div>
-        <h2>
-          30 января
-          <br />
-          2027 года
-        </h2>
+    <section id="join">
+      <div className="when">
+        Суббота, 30 января 2027 года{event.time && ", " + event.time}
       </div>
-      <div className="details">
-        <h3>«Ладно, только не ори»</h3>
-        <p>
-          Суббота · {event.time || "Время уточняется"}
-          <br />
-          {event.address || "Адрес сообщим дополнительно"}
-          <br />
-          {event.price || "Стоимость объявим позже"}
-        </p>
-        {event.paymentUrl ? (
-          <a className="pill" href={event.paymentUrl}>
-            Купить билет <Arrow angle={-45} />
-          </a>
-        ) : (
-          <>
-            <a className="pill" href="./loza.ics" download>
-              Сохранить дату <Arrow angle={90} />
-            </a>
-            <small>
-              Запись ещё не открыта. Событие в календаре не бронирует место.
-            </small>
-          </>
-        )}
-      </div>
+      <h2>«Ладно, только не ори»</h2>
+      <p>Очный семинар для родителей детей от 4 до 18 лет</p>
+      {event.address && <p>{event.address}</p>}
+      {event.price && <strong>{event.price}</strong>}
+      <Buy />
     </section>
   );
 }
@@ -373,26 +348,20 @@ function App() {
       <main>
         <Hero />
         <Program />
-        <Slider />
-        <Slider venue />
-        <section className="block next">
-          <div className="label">
-            <i />
-            После встречи
-          </div>
-          <h2>От семинара к практике</h2>
-          <p className="lead">
-            Если захотите продолжить работу над семейными правилами, на встрече
-            ведущие расскажут о курсе для родителей. Он длится 10 недель.
+        <Speakers />
+        <details className="after">
+          <summary>Что будет после семинара?</summary>
+          <p>
+            Ведущие расскажут о десятинедельном курсе для родителей. На нём
+            можно продолжить работу над семейными правилами.
           </p>
-        </section>
+        </details>
+        <Venue />
         <Join />
       </main>
       <footer>
-        <Brand />
-        <a href="#top">
-          Наверх <Arrow angle={-90} />
-        </a>
+        <Brand bottom />
+        <a href="#top">Наверх</a>
       </footer>
     </>
   );
