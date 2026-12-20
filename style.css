@@ -2323,14 +2323,14 @@ footer {
 
 /* Mobile poster */
 @media (max-width:720px), (max-aspect-ratio:4/5) {
-  .print {padding:clamp(9px,3vw,20px);background-size: auto 100%}
+  .print {padding:clamp(9px,3vw,20px);position:relative;isolation:isolate;overflow:hidden;background-image:none}
   .print .sheet {
     --pad:clamp(16px,5.3vw,36px);
     height:clamp(480px,calc(100svh - 2 * clamp(9px,3vw,20px)),min(210vw,1100px));
     min-height:0;
     display:grid;
     grid-template-rows: minmax(0,1fr) auto auto auto;
-    background:#fffefa;
+    background:transparent;
   }
   .sheet:before,.sheet:after {display:none}
   .print header {inset: 0 var(--pad) auto; height:clamp(48px,8cqh,80px); z-index:3}
@@ -2338,7 +2338,7 @@ footer {
   .print .navbtn {font-size:clamp(15px,3.8vw,20px); padding:10px 0}
   .print .cut {
     position:relative;inset:auto;grid-row:1;align-self:end;
-    width:100%;height:min(calc(100% - max(24px,4cqh)),94vw);background:url(./meadow.webp) center center/cover;
+    width:100%;height:min(calc(100% - max(24px,4cqh)),94vw);background:transparent;box-shadow:0 0 0 200vmax #fffefa;
     display:flex;align-items:flex-start;justify-content:space-between;
     container-type:size;
   }
@@ -2372,3 +2372,16 @@ footer {
 #program .item:hover {background:#eeede7}
 #program .row,#program .subject,#program .hosts,#program .author,#program .answer h3 {color:#171713}
 #program .answer p,#program .programTitle p {color:#45453e}
+@media (max-width:720px), (max-aspect-ratio:4/5) {
+  /* The entire frame and both cutouts share one continuous photograph.
+     Extend its lower edge by reflection down the side margins. */
+  .print::before,.print::after {
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    height:65%;
+    z-index:-1;
+    background:url(./meadow.webp) calc(92.6% + 1vw) center / cover no-repeat;
+  }
+  .print::after {top:65%;transform:scaleY(-1)}
+}

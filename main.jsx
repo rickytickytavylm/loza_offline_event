@@ -164,7 +164,7 @@ function Hero() {
                   x="0"
                   y="0"
                   clipPath="url(#mother)"
-                  transform="translate(278 0)"
+                  transform="translate(350 0)"
                   href={profiles}
                   width="1122"
                   height="1402"
