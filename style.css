@@ -771,6 +771,7 @@ details[open] summary:after {
 }
 .buyOption {
   --ticket-accent: #94251f;
+  font: inherit;
   appearance: none;
   -webkit-appearance: none;
   -webkit-tap-highlight-color: transparent;
@@ -2502,4 +2503,34 @@ footer {
     background:url(./meadow.webp) calc(92.6% + 1vw) center / cover no-repeat;
   }
   .print::after {top:65%;transform:scaleY(-1)}
+}
+
+.buyForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+.buyForm input {
+  font: inherit;
+  font-size: 17px;
+  padding: 15px 18px;
+  border: 1px solid #d8d2c8;
+  border-radius: 14px;
+  background: #faf8f4;
+  color: inherit;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.buyForm input:focus {
+  border-color: #94251f;
+  background: #fff;
+}
+.buyForm .buy {
+  margin-top: 6px;
+  display: block;
+  text-align: center;
+}
+.buyForm .buy:disabled {
+  opacity: 0.6;
 }

@@ -447,22 +447,83 @@ function Venue() {
     </section>
   );
 }
-function Buy() {
+const LEADS_API = "https://api.lozapsy.help/api/seminar-leads";
+function TicketForm({ kind, url, onClose }) {
   const ref = useRef(null);
+  const [sending, setSending] = useState(false);
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+  const offline = kind === "offline";
+  async function submit(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    setSending(true);
+    try {
+      const r = await fetch(LEADS_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind,
+          name: fd.get("name")?.trim() || undefined,
+          email: fd.get("email")?.trim(),
+          phone: fd.get("phone")?.trim() || undefined,
+        }),
+      });
+      const data = r.ok ? await r.json() : {};
+      window.location.href =
+        url + (data.id ? `?customer_extra=${encodeURIComponent(`lead:${data.id}`)}` : "");
+    } catch {
+      window.location.href = url; // продажа важнее заявки
+    }
+  }
+  return (
+    <dialog
+      ref={ref}
+      onClick={(e) => {
+        if (e.target === ref.current) onClose();
+      }}
+      onClose={onClose}
+    >
+      <div>
+        <h3>{offline ? "Очное участие" : "Онлайн-участие"}</h3>
+        <p>
+          Оставьте контакт — билет придёт на почту после оплаты.
+        </p>
+        <form className="buyForm" onSubmit={submit}>
+          {offline && <input name="name" required autoComplete="name" placeholder="ФИО" />}
+          <input name="email" type="email" required autoComplete="email" placeholder="Email" />
+          {offline && <input name="phone" type="tel" autoComplete="tel" placeholder="Телефон (необязательно)" />}
+          <button className="buy" disabled={sending}>
+            {sending ? "Секунду…" : "Перейти к оплате"}
+          </button>
+        </form>
+      </div>
+    </dialog>
+  );
+}
+function Buy() {
+  const [kind, setKind] = useState(null);
   if (event.offlineUrl || event.onlineUrl)
     return (
       <div className="buyOptions">
         {event.offlineUrl && (
-          <a className="buyOption buyPrimary" href={event.offlineUrl} target="_blank" rel="noopener noreferrer">
+          <button type="button" className="buyOption buyPrimary" onClick={() => setKind("offline")}>
             <span className="buyContent"><b>Очное участие</b><span>{event.offlineSeats} мест в зале</span></span>
             <span className="buyAction"><span className="buyPrice">{event.offlinePrice}</span><svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1 1L7 7L1 13" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
-          </a>
+          </button>
         )}
         {event.onlineUrl && (
-          <a className="buyOption buySecondary" href={event.onlineUrl} target="_blank" rel="noopener noreferrer">
+          <button type="button" className="buyOption buySecondary" onClick={() => setKind("online")}>
             <span className="buyContent"><b>Онлайн-участие</b><span>{event.onlineSeats} мест · трансляция</span></span>
             <span className="buyAction"><span className="buyPrice">{event.onlinePrice}</span><svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1 1L7 7L1 13" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
-          </a>
+          </button>
+        )}
+        {kind === "offline" && (
+          <TicketForm kind="offline" url={event.offlineUrl} onClose={() => setKind(null)} />
+        )}
+        {kind === "online" && (
+          <TicketForm kind="online" url={event.onlineUrl} onClose={() => setKind(null)} />
         )}
       </div>
     );
