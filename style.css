@@ -764,51 +764,52 @@ details[open] summary:after {
 }
 .buyOptions {
   display: flex;
-  gap: 18px;
+  gap: 14px;
   justify-content: center;
   flex-wrap: wrap;
-  margin: 38px auto 0;
+  margin: 36px auto 0;
 }
 .buyOption {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  min-width: 350px;
-  padding: 22px 28px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid var(--ink);
-  border-radius: 18px;
-  color: var(--ink);
-  transition: background 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+  gap: 26px;
+  min-width: 330px;
+  padding: 16px 16px 16px 26px;
+  background: var(--wine);
+  color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 24px rgba(115, 14, 41, 0.3);
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
 }
 .buyOption .buyInfo b {
   display: block;
-  font-size: 21px;
+  font-size: 20px;
   letter-spacing: -0.02em;
 }
 .buyOption .buyInfo span {
   display: block;
-  margin-top: 4px;
-  font-size: 14px;
-  opacity: 0.6;
+  margin-top: 3px;
+  font-size: 13px;
+  opacity: 0.72;
 }
 .buyOption .buyPrice {
-  font-size: 24px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--wine);
   white-space: nowrap;
-  transition: color 0.25s;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 10px 18px;
 }
-.buyOption:hover {
-  background: var(--wine);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 16px 34px rgba(115, 14, 41, 0.28);
+.buyOption:active {
+  transform: scale(0.97);
 }
-.buyOption:hover .buyPrice {
-  color: #fff;
+@media (hover: hover) {
+  .buyOption:hover {
+    background: #8d1433;
+  }
 }
 @media (max-width: 760px) {
   .buyOptions {
@@ -818,7 +819,6 @@ details[open] summary:after {
   .buyOption {
     min-width: 0;
     width: 100%;
-    padding: 18px 22px;
   }
 }
 dialog {
