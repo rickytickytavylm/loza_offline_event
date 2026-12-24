@@ -454,14 +454,14 @@ function Buy() {
       <div className="buyOptions">
         {event.offlineUrl && (
           <a className="buyOption" href={event.offlineUrl} target="_blank" rel="noopener noreferrer">
-            <b>Очное участие</b>
-            <span>{event.offlineSeats} мест · {event.offlinePrice}</span>
+            <span className="buyInfo"><b>Очное участие</b><span>{event.offlineSeats} мест в зале</span></span>
+            <span className="buyPrice">{event.offlinePrice} →</span>
           </a>
         )}
         {event.onlineUrl && (
           <a className="buyOption" href={event.onlineUrl} target="_blank" rel="noopener noreferrer">
-            <b>Онлайн доступ</b>
-            <span>{event.onlineSeats} мест · {event.onlinePrice}</span>
+            <span className="buyInfo"><b>Онлайн доступ</b><span>{event.onlineSeats} мест · трансляция</span></span>
+            <span className="buyPrice">{event.onlinePrice} →</span>
           </a>
         )}
       </div>
