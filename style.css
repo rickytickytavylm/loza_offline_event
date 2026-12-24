@@ -2534,3 +2534,9 @@ footer {
 .buyForm .buy:disabled {
   opacity: 0.6;
 }
+
+.formNote {
+  font-size: 13px;
+  color: #8a8177;
+  margin-top: 8px;
+}

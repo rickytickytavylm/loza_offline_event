@@ -485,8 +485,8 @@ function TicketForm({ kind, url, onClose }) {
         <div>
           <h3>Оплата прошла</h3>
           <p>
-            Билет {paid.ticketNo} отправлен на почту.{" "}
-            {paid.emailStatus !== "sent" && `(статус письма: ${paid.emailStatus})`}
+            Письмо с деталями отправлено на вашу почту — если его не видно,
+            проверьте «Промоакции» и «Спам».
           </p>
           <form method="dialog">
             <button className="buy">Понятно</button>
@@ -505,7 +505,12 @@ function TicketForm({ kind, url, onClose }) {
       <div>
         <h3>{offline ? "Очное участие" : "Онлайн-участие"}</h3>
         <p>
-          Оставьте контакт — билет придёт на почту после оплаты.
+          Оставьте контакт — после оплаты мы пришлём письмо с деталями
+          участия.
+        </p>
+        <p className="formNote">
+          Проверьте папки «Промоакции» и «Спам», если письма не видно во
+          входящих.
         </p>
         <form className="buyForm" onSubmit={submit}>
           {offline && <input name="name" required autoComplete="name" placeholder="ФИО" />}
