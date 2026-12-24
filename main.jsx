@@ -451,6 +451,7 @@ const LEADS_API = "https://api.lozapsy.help/api/seminar-leads";
 function TicketForm({ kind, url, onClose }) {
   const ref = useRef(null);
   const [sending, setSending] = useState(false);
+  const [paid, setPaid] = useState(null);
   useEffect(() => {
     ref.current?.showModal();
   }, []);
@@ -471,12 +472,28 @@ function TicketForm({ kind, url, onClose }) {
         }),
       });
       const data = r.ok ? await r.json() : {};
+      if (data.mockPaid) return setPaid(data); // тестовый режим: без Продаамуса
       window.location.href =
         url + (data.id ? `?customer_extra=${encodeURIComponent(`lead:${data.id}`)}` : "");
     } catch {
       window.location.href = url; // продажа важнее заявки
     }
   }
+  if (paid)
+    return (
+      <dialog ref={ref} onClose={onClose}>
+        <div>
+          <h3>Оплата прошла</h3>
+          <p>
+            Билет {paid.ticketNo} отправлен на почту.{" "}
+            {paid.emailStatus !== "sent" && `(статус письма: ${paid.emailStatus})`}
+          </p>
+          <form method="dialog">
+            <button className="buy">Понятно</button>
+          </form>
+        </div>
+      </dialog>
+    );
   return (
     <dialog
       ref={ref}
