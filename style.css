@@ -762,6 +762,42 @@ details[open] summary:after {
   color: white;
   transform: translateY(-2px);
 }
+.buyOptions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 36px auto 0;
+}
+.buyOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #281f19;
+  color: #fff;
+  padding: 19px 40px;
+  min-width: 260px;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  border-radius: 14px;
+}
+.buyOption span {
+  font-size: 14px;
+  opacity: 0.7;
+  letter-spacing: 0;
+}
+.buyOption:hover {
+  background: var(--paper);
+  color: white;
+}
+#join .buyOption {
+  background: var(--wine);
+  color: white;
+}
+#join .buyOption:hover {
+  background: #231517;
+}
 dialog {
   border: none;
   background: white;
