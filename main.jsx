@@ -453,15 +453,15 @@ function Buy() {
     return (
       <div className="buyOptions">
         {event.offlineUrl && (
-          <a className="buyOption" href={event.offlineUrl} target="_blank" rel="noopener noreferrer">
-            <span className="buyInfo"><b>Очное участие</b><span>{event.offlineSeats} мест в зале</span></span>
-            <span className="buyPrice">{event.offlinePrice} →</span>
+          <a className="buyOption buyPrimary" href={event.offlineUrl} target="_blank" rel="noopener noreferrer">
+            <span className="buyContent"><b>Очное участие</b><span>{event.offlineSeats} мест в зале</span></span>
+            <span className="buyAction"><span className="buyPrice">{event.offlinePrice}</span><svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1 1L7 7L1 13" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
           </a>
         )}
         {event.onlineUrl && (
-          <a className="buyOption" href={event.onlineUrl} target="_blank" rel="noopener noreferrer">
-            <span className="buyInfo"><b>Онлайн доступ</b><span>{event.onlineSeats} мест · трансляция</span></span>
-            <span className="buyPrice">{event.onlinePrice} →</span>
+          <a className="buyOption buySecondary" href={event.onlineUrl} target="_blank" rel="noopener noreferrer">
+            <span className="buyContent"><b>Онлайн-участие</b><span>{event.onlineSeats} мест · трансляция</span></span>
+            <span className="buyAction"><span className="buyPrice">{event.onlinePrice}</span><svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1 1L7 7L1 13" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
           </a>
         )}
       </div>

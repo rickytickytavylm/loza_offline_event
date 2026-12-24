@@ -763,63 +763,123 @@ details[open] summary:after {
   transform: translateY(-2px);
 }
 .buyOptions {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: 36px auto 0;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  margin: 38px auto 0;
 }
 .buyOption {
+  --ticket-accent: #94251f;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 26px;
-  min-width: 330px;
-  padding: 16px 16px 16px 26px;
-  background: var(--wine);
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 80px;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 180ms ease, border-color 180ms ease;
+}
+.buyPrimary {
+  background: var(--ticket-accent);
   color: #fff;
-  border-radius: 20px;
-  box-shadow: 0 10px 24px rgba(115, 14, 41, 0.3);
-  transition: background 0.15s, transform 0.1s;
-  -webkit-tap-highlight-color: transparent;
 }
-.buyOption .buyInfo b {
-  display: block;
-  font-size: 20px;
-  letter-spacing: -0.02em;
+.buySecondary {
+  background: #f3f1ee;
+  color: #242220;
+  border-color: #e8e4df;
 }
-.buyOption .buyInfo span {
-  display: block;
-  margin-top: 3px;
-  font-size: 13px;
-  opacity: 0.72;
+.buyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
 }
-.buyOption .buyPrice {
-  font-size: 19px;
+.buyContent b {
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.buyContent span {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  opacity: 0.8;
+}
+.buySecondary .buyContent span {
+  color: #77716b;
+}
+.buyAction {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.buyPrice {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  padding: 10px 18px;
+}
+.buyAction svg {
+  flex-shrink: 0;
+  opacity: 0.65;
 }
 .buyOption:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
+}
+.buyOption:focus-visible {
+  outline: 2px solid var(--ticket-accent);
+  outline-offset: 4px;
 }
 @media (hover: hover) {
-  .buyOption:hover {
-    background: #8d1433;
+  .buyPrimary:hover {
+    background: #80201b;
+  }
+  .buySecondary:hover {
+    background: #ebe8e3;
   }
 }
 @media (max-width: 760px) {
   .buyOptions {
-    flex-direction: column;
-    gap: 12px;
+    max-width: none;
   }
+}
+@media (max-width: 360px) {
   .buyOption {
-    min-width: 0;
-    width: 100%;
+    padding: 16px 14px;
   }
+  .buyContent b {
+    font-size: 16px;
+  }
+  .buyPrice {
+    font-size: 17px;
+  }
+  .buyAction {
+    gap: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buyOption {
+    transition: none;
+  }
+  .buyOption:active {
+    transform: none;
+  }
+}
 }
 dialog {
   border: none;
