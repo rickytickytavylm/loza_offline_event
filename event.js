@@ -5,9 +5,9 @@ export const event = {
   price: "",
   paymentUrl: "",
   offlinePrice: "4 900 ₽",
-  offlineUrl: "https://payform.ru/70diisv/",
+  offlineUrl: "https://payform.ru/mpdjaHJ/",
   offlineSeats: 50,
   onlinePrice: "4 900 ₽",
-  onlineUrl: "https://payform.ru/s6diinE/",
+  onlineUrl: "https://payform.ru/5vdjaLR/",
   onlineSeats: 100,
 };
