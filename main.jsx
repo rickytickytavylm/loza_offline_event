@@ -473,8 +473,10 @@ function TicketForm({ kind, url, onClose }) {
       });
       const data = r.ok ? await r.json() : {};
       if (data.mockPaid) return setPaid(data); // тестовый режим: без Продаамуса
-      window.location.href =
-        url + (data.id ? `?customer_extra=${encodeURIComponent(`lead:${data.id}`)}` : "");
+      const params = new URLSearchParams();
+      if (data.id) params.set("customer_extra", `lead:${data.id}`);
+      params.set("urlSuccess", `${window.location.origin}/?paid=1`);
+      window.location.href = `${url}?${params}`;
     } catch {
       window.location.href = url; // продажа важнее заявки
     }
@@ -524,6 +526,28 @@ function TicketForm({ kind, url, onClose }) {
     </dialog>
   );
 }
+function PaidScreen() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("paid")) {
+      ref.current?.showModal();
+    }
+  }, []);
+  return (
+    <dialog ref={ref} onClick={(e) => e.target === ref.current && ref.current.close()}>
+      <div>
+        <h3>Оплата прошла</h3>
+        <p>
+          Спасибо! Письмо с деталями участия уже летит на вашу почту — если
+          его не видно, проверьте «Промоакции» и «Спам».
+        </p>
+        <form method="dialog">
+          <button className="buy">Понятно</button>
+        </form>
+      </div>
+    </dialog>
+  );
+}
 function Buy() {
   const [kind, setKind] = useState(null);
   if (event.offlineUrl || event.onlineUrl)
@@ -547,6 +571,7 @@ function Buy() {
         {kind === "online" && (
           <TicketForm kind="online" url={event.onlineUrl} onClose={() => setKind(null)} />
         )}
+        <PaidScreen />
       </div>
     );
   if (event.paymentUrl)
