@@ -846,7 +846,7 @@ details[open] summary:after {
   outline: 2px solid var(--ticket-accent);
   outline-offset: 4px;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .buyPrimary:hover {
     background: #80201b;
   }
