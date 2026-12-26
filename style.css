@@ -1350,6 +1350,49 @@ footer .brand svg {
 .answer {
   margin-left: 14%;
 }
+.programHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6vw 2vw;
+  padding: 2vw 0 0.8vw;
+}
+.programHead .author img {
+  display: inline-block;
+}
+.programList {
+  list-style: none;
+  margin: 0 0 2.2vw;
+  padding: 0;
+  display: grid;
+  gap: 0.55vw;
+}
+.programList li {
+  position: relative;
+  padding-left: 1.15em;
+  font-size: clamp(16px, 1.35vw, 28px);
+  line-height: 1.4;
+}
+.programList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: var(--wine);
+}
+.programList strong {
+  font-weight: 640;
+}
+.programOutro {
+  padding: 1.8vw 0;
+  color: var(--muted);
+  font-size: clamp(15px, 1.15vw, 24px);
+  line-height: 1.45;
+}
 .story h3 {
   font-size: 4vw;
   margin: 22px 0;
