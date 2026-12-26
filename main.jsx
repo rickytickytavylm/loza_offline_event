@@ -14,34 +14,33 @@ import "./style.css";
 import { event } from "./event";
 
 const topics = [
-  ["Анастасия Хрунакова", "Дети 4–12 лет", "4–12 лет"],
-  ["Александра Изюменко", "Подростки 12–18 лет", "12–18 лет"],
+  ["Дети 4–12 лет", "Анастасия Хрунакова", "4–12 лет", 0],
+  ["Подростки 12–18 лет", "Александра Изюменко", "12–18 лет", 5],
 ];
-const program = [
-  {
-    person: 0,
-    age: "4–12 лет",
-    who: "дети",
-    items: [
-      "Как выдерживать сильные эмоции ребёнка и держать границы.",
-      "Когда пора перестать проговаривать эмоции и как учить ребёнка с ними справляться.",
-      "Что важно учитывать с высокочувствительными детьми.",
-      "Как выстроить режим сна, бодрствования и использования гаджетов.",
-      "Типичные ошибки родителей.",
-    ],
-  },
-  {
-    person: 1,
-    age: "12–18 лет",
-    who: "подростки",
-    items: [
-      ["Хамство, прогулы, игнорирование правил: ", "откуда берутся проблемы и что родители могут изменить."],
-      ["Три стиля воспитания: ", "попустительский, авторитарный и авторитетный. Чем они отличаются в одной и той же ситуации."],
-      ["Родительская иерархия: ", "какие решения остаются за взрослыми, а за что уже отвечает подросток."],
-      ["Правила и санкции: ", "какие правила вводить и что делать, если подросток их нарушает."],
-    ],
-  },
+const rows = [
+  // person: 0 = Хрунакова (4–12), 1 = Изюменко (12–18)
+  [0, 0, "Сильные эмоции и границы", "«Я уже сказала, что понимаю его. А он всё равно кричит»", "Как выдерживать сильные эмоции ребёнка и при этом держать границы — где проходит грань между поддержкой и уступкой."],
+  [1, 0, "Когда хватит проговаривать", "«Мы каждый раз называем его чувства, а лучше не становится»", "Когда пора перестать проговаривать эмоции и как учить ребёнка справляться с ними самостоятельно."],
+  [2, 0, "Высокочувствительные дети", "«Он реагирует острее, чем другие дети»", "Что важно учитывать с высокочувствительными детьми в правилах, режиме и общении."],
+  [3, 0, "Режим: сон и гаджеты", "«Ещё один мультик, и честно пойдём спать»", "Как выстроить режим сна, бодрствования и использования гаджетов."],
+  [4, 0, "Ошибки родителей", "«Я стараюсь, но получается только хуже»", "Типичные ошибки родителей, которые разбираем на встрече."],
+  [5, 1, "Хамство, прогулы, игнорирование правил", "«Он всё равно сделает по-своему. Зачем тогда спорить?»", "Откуда берутся проблемы и что родители могут изменить."],
+  [6, 1, "Три стиля воспитания", "«Мне уже пятнадцать. Почему вы всё решаете за меня?»", "Попустительский, авторитарный и авторитетный — чем они отличаются в одной и той же ситуации."],
+  [7, 1, "Родительская иерархия", "«Я уже взрослый, я сам решу»", "Какие решения остаются за взрослыми, а за что уже отвечает подросток."],
+  [8, 1, "Правила и санкции", "«Запретить, разрешить или договориться?»", "Какие правила вводить и что делать, если подросток их нарушает."],
 ];
+const notes = [
+  "Выдержать чувства ребёнка и сохранить своё «нет»",
+  "Как передать ребёнку ответственность за эмоции",
+  "Правила и режим для особенно чувствительных",
+  "О чём договориться до того, как пора ложиться спать",
+  "Промахи, которые почти все повторяют",
+  "Откуда проблемы и что меняют родители",
+  "Одна ситуация — три разных ответа",
+  "Кто за что отвечает в семье с подростком",
+  "Правила работают, если за ними есть следствие",
+];
+const program = rows;
 const speakers = [
   [
     "Анастасия Хрунакова",
@@ -212,6 +211,35 @@ function Hero() {
   );
 }
 function Program() {
+  const [filter, choose] = useState(0);
+  const [expanded, toggle] = useState(null);
+  useEffect(() => {
+    function follow() {
+      const m = location.hash.match(/^#part([0-8])$/);
+      if (!m) return;
+      choose(0);
+      toggle(+m[1]);
+      requestAnimationFrame(() =>
+        document
+          .getElementById("part" + m[1])
+          ?.scrollIntoView({ block: "start" }),
+      );
+    }
+    function jump(e) {
+      if (e.target.closest?.('a[href^="#part"]')?.hash === location.hash)
+        follow();
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+    document.addEventListener("click", jump);
+    return () => {
+      window.removeEventListener("hashchange", follow);
+      document.removeEventListener("click", jump);
+    };
+  }, []);
+  const categories = ["Все темы", "4–12 лет", "12–18 лет"];
+  const group = (id) => (id < 5 ? 1 : 2);
+  const list = rows.filter(([id]) => !filter || group(id) === filter);
   return (
     <section id="program" className="block">
       <div className="programIntro">
@@ -236,31 +264,81 @@ function Program() {
           </a>
         </div>
       </div>
-      <div className="agenda">
-        {program.map((g, gi) => (
-          <div className="item fade" key={gi} id={"part" + gi}>
-            <div className="programHead">
+      <div className="filters" role="group" aria-label="Фильтр по возрасту">
+        {categories.map((t, i) => (
+          <button
+            key={i}
+            aria-pressed={filter === i}
+            onClick={() => {
+              choose(i);
+              toggle(null);
+            }}
+          >
+            {t}
+            <small>
+              {i ? rows.filter(([id]) => group(id) === i).length : rows.length}
+            </small>
+          </button>
+        ))}
+        <span aria-live="polite">
+          {list.length}{" "}
+          {list.length === 1 ? "тема" : list.length < 5 ? "темы" : "тем"}
+        </span>
+      </div>
+      <div className="agenda" key={filter}>
+        {list.map(([id, person, title, q, desc]) => (
+          <div className="item fade" key={id} id={"part" + id}>
+            <button
+              className="row"
+              aria-expanded={expanded === id}
+              aria-controls={"answer" + id}
+              onClick={() => toggle(expanded === id ? null : id)}
+            >
               <span className="groupAge">
-                {g.age}
-                <span>{g.who}</span>
+                {person ? "12–18 лет" : "4–12 лет"}
+                <span>{person ? "подростки" : "дети"}</span>
+              </span>
+              <span className="subject">
+                {title}
+                <span>{notes[id]}</span>
               </span>
               <span className="author">
-                <img src={g.person ? sasha : nastya} alt="" />
-                {speakers[g.person][0]}
+                <img src={person ? sasha : nastya} alt="" />
+                {speakers[person][0]}
               </span>
-            </div>
-            <ul className="programList">
-              {g.items.map((it, i) =>
-                Array.isArray(it) ? (
-                  <li key={i}>
-                    <strong>{it[0]}</strong>
-                    {it[1]}
-                  </li>
-                ) : (
-                  <li key={i}>{it}</li>
-                ),
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M2 10H18" />
+                {expanded !== id && <path d="M10 2V18" />}
+              </svg>
+            </button>
+            <div hidden={expanded !== id} id={"answer" + id} className="answer">
+              <h3>{q}</h3>
+              <p>{desc}</p>
+              {id === 6 && (
+                <dl>
+                  {[
+                    ["Попустительский", "«Ладно, приходи когда хочешь»."],
+                    ["Авторитарный", "«В девять дома. Обсуждать нечего»."],
+                    [
+                      "Авторитетный",
+                      "«Давай обсудим, как ты доберёшься домой и во сколько тебя ждать».",
+                    ],
+                  ].map(([a, b]) => (
+                    <div key={a}>
+                      <dt>{a}</dt>
+                      <dd>{b}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
-            </ul>
+            </div>
           </div>
         ))}
         <p className="programOutro">
@@ -540,8 +618,8 @@ function App() {
           </div>
           <div>
             <h3>Темы встречи</h3>
-            {topics.map(([title], i) => (
-              <a key={i} href={"#part" + i}>
+            {topics.map(([title, , , part], i) => (
+              <a key={i} href={"#part" + part}>
                 {title}
               </a>
             ))}
